@@ -1,0 +1,52 @@
+connection:
+  host:
+  port:
+  username:
+  password:
+  db:
+
+database:
+  pool:
+    maximum-size: 10
+
+delay:
+  broadcast: 10 # minutes
+  discord: 10 # secondes
+  discord-initial: 5 # secondes avant la première vérification
+  job: 30 # secondes
+
+sessions:
+  heartbeat-interval-seconds: 60
+  shutdown-wait-seconds: 5
+
+guild-sync:
+  file: "clans.yml"
+  initial-delay-seconds: 2
+  interval-seconds: 10
+  file-settle-millis: 2000
+  sql-error-log-interval-seconds: 60
+
+jobs:
+  prestige-file: "arbres-metiers.yml"
+
+discord:
+  code-expiration-minutes: 10
+  code-generation-attempts: 5
+
+messages:
+  prefix: "<bold><gradient:#efa7c2:#c1b2ef:#a4c6ed>Eléstya</gradient> <#6b6581>» </bold><reset>"
+
+broadcast:
+  message: "<bold><#d8d4e3>Une idée pour améliorer Eléstya ? Propose-la avec : <click:suggest_command:'/suggestion '><hover:show_text:'<#d8d4e3>Clique pour écrire ta suggestion'><u><#e5b723>/suggestion</#e5b723></u></hover></click></bold>"
+
+suggestion:
+  project: "SRV"
+  max-title-length: 120
+  max-message-length: 1000
+  min-message-length: 10
+  state: "minecraft"
+  labels: "suggestion"
+  cooldown-seconds: 60
+  max-player-results: 20
+  max-history-results: 100
+  staff-notification-delay-ticks: 40

@@ -1,0 +1,29 @@
+name: ElestyaLink
+version: '${version}'
+
+main: org.elestya.plugins.ElestyaLink
+api-version: '1.21.11'
+load: POSTWORLD
+
+authors: [ TablePasDroite ]
+
+depend:
+  - ElestyaCore
+
+commands:
+  suggestion:
+    description: Permet de faire une suggestion
+    usage: /suggestion <message>
+    permission: elestya.suggestion
+  discordlink:
+    description: Permet de lier son compte minecraft a discord
+    usage: /discordlink
+    permission: elestya.discordlink
+
+permissions:
+  elestya.suggestion:
+    default: true
+    description: elestya.suggestion
+  elestya.discordlink:
+    default: true
+    description: elestya.discordlink

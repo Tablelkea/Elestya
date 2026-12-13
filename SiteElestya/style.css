@@ -1,0 +1,592 @@
+/* =========================================================
+   Eléstya V2 · Édition de Noël
+   ========================================================= */
+:root {
+  --nuit: #121830;
+  --nuit-2: #18203D;
+  --carte: #1B2342;
+  --bord: #2E3862;
+  --rose: #F5B3D3;
+  --lavande: #CDB6F4;
+  --titre: #E3D4FA;
+  --sous-titre: #BFD2F6;
+  --texte: #A7B1D0;
+  --blanc: #F4F8FF;
+  --or: #FFD27A;
+  --houx: #E2566F;
+  --sapin: #4FB286;
+
+  --f-titre: "Marcellus", Georgia, serif;
+  --f-texte: "Karla", system-ui, sans-serif;
+
+  --degrade: linear-gradient(90deg, var(--rose), var(--lavande));
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--f-texte);
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--texte);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, #1E2752 0%, transparent 70%),
+    var(--nuit);
+}
+a { color: inherit; }
+img { display: block; max-width: 100%; }
+:focus-visible { outline: 2px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--f-titre); font-weight: 400; margin: 0; line-height: 1.15; }
+
+/* ---------- Neige qui tombe ---------- */
+#neige { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 50; }
+
+/* ---------- Boutons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .55rem;
+  font-family: var(--f-texte); font-weight: 700; font-size: 1rem; text-decoration: none; cursor: pointer;
+  border: 0; border-radius: 12px; padding: .75rem 1.3rem;
+  color: #1E1533; background: var(--degrade);
+  box-shadow: 0 6px 20px -6px #F5B3D388;
+  transition: transform .15s, box-shadow .15s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 10px 26px -6px #F5B3D3aa; }
+.btn svg { width: 1.25em; height: 1.25em; }
+.btn-grand { font-size: 1.15rem; padding: .9rem 1.6rem; border-radius: 14px; }
+.btn.copie { background: linear-gradient(90deg, var(--or), #FFE7B0); }
+
+/* ---------- Navigation ---------- */
+.nav { position: sticky; top: 0; z-index: 40; background: #121830ee; backdrop-filter: blur(8px); border-bottom: 1px solid var(--bord); }
+.nav-in { max-width: 82rem; margin: 0 auto; padding: .8rem clamp(1rem, 3vw, 2rem); display: flex; align-items: center; gap: 1.75rem; }
+.marque { display: flex; align-items: center; gap: .6rem; text-decoration: none; font-family: var(--f-titre); font-size: 1.4rem; color: var(--blanc); }
+.marque img { width: 34px; height: 34px; object-fit: contain; }
+.nav-liens { display: flex; align-items: center; gap: .25rem; list-style: none; margin: 0; padding: 0; }
+.nav-liens > li > a, .nav-liens summary {
+  display: block; padding: .5rem .75rem; border-radius: 8px; text-decoration: none; color: #C3CBE6; cursor: pointer; list-style: none;
+}
+.nav-liens summary::-webkit-details-marker { display: none; }
+.nav-liens summary::after { content: ""; display: inline-block; margin-left: .4rem; border: 4px solid transparent; border-top-color: currentColor; translate: 0 2px; }
+.nav-liens > li > a:hover, .nav-liens summary:hover { color: var(--blanc); background: var(--nuit-2); }
+.nav-liens details { position: relative; }
+.sous-menu {
+  position: absolute; top: calc(100% + .4rem); left: 0; min-width: 13rem; list-style: none; margin: 0; padding: .4rem;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 12px; box-shadow: 0 18px 40px -12px #000a;
+}
+.sous-menu a { display: block; padding: .55rem .8rem; border-radius: 8px; text-decoration: none; color: #C3CBE6; }
+.sous-menu a:hover { background: var(--nuit-2); color: var(--blanc); }
+.nav .btn { padding: .55rem 1rem; font-size: .95rem; }
+.menu-btn { display: none; margin-left: auto; font: inherit; font-weight: 700; color: var(--blanc); background: var(--nuit-2); border: 1px solid var(--bord); border-radius: 10px; padding: .45rem .9rem; cursor: pointer; }
+
+/* ---------- Guirlande lumineuse ---------- */
+.guirlande { position: absolute; left: 0; right: 0; top: 100%; height: 34px; pointer-events: none; overflow: hidden; }
+.guirlande svg { width: 100%; height: 100%; }
+.guirlande .fil { fill: none; stroke: #2B3355; stroke-width: 2; }
+.guirlande .ampoule { animation: scintille 2.4s ease-in-out infinite; }
+.guirlande .ampoule:nth-child(3n)   { animation-delay: .8s; }
+.guirlande .ampoule:nth-child(3n+1) { animation-delay: 1.6s; }
+@keyframes scintille { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: min(88vh, 46rem);
+  display: grid; place-items: center; text-align: center;
+  padding: 6rem 1.25rem 7rem;
+  background:
+    linear-gradient(180deg, #121830aa 0%, #12183066 40%, #121830dd 100%),
+    url("assets/fond-spawn-noel.jpg") center / cover no-repeat,
+    radial-gradient(ellipse 70% 60% at 50% 30%, #3A3A7A 0%, transparent 70%),
+    linear-gradient(180deg, #1B2450 0%, #2A2D63 55%, #3B3468 100%);
+}
+.hero-in { position: relative; z-index: 2; max-width: 46rem; }
+.hero-logo { width: clamp(6rem, 14vw, 9rem); aspect-ratio: 1; margin: 0 auto 1rem; filter: drop-shadow(0 10px 24px #0008); }
+.hero h1 {
+  font-size: clamp(2.8rem, 7.5vw, 5.4rem); color: var(--titre);
+  text-shadow: 0 4px 30px #0009, 0 0 40px #CDB6F455;
+}
+.hero-pitch { margin: 1rem auto 2rem; max-width: 34rem; font-size: 1.2rem; color: #DCE2F5; text-shadow: 0 2px 10px #000a; }
+.hero-actions { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+
+/* Neige posée en bas du hero */
+.sol-neige { position: absolute; left: 0; right: 0; bottom: -1px; height: 90px; z-index: 1; }
+.sol-neige svg { width: 100%; height: 100%; }
+
+/* ---------- Neige posée sur les cadres ---------- */
+.enneige { position: relative; }
+.enneige::before {
+  content: ""; position: absolute; z-index: 3; left: 4px; right: 4px; top: -12px; height: 26px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 22' preserveAspectRatio='none'%3E%3Cpath fill='%23F4F8FF' d='M0 12 C8 6 18 4 32 6 C46 8 54 1 70 2 C88 3 96 8 112 6 C126 3 140 1 156 4 C172 7 186 3 200 9 L200 13 C192 14 182 13 174 13 C171 21 166 21 164 13 C142 12 122 15 100 13 C80 11 62 14 48 13 C45 19 40 19 38 13 C22 12 10 15 0 13 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 2px 2px #0007);
+}
+
+/* ---------- Mise en page ---------- */
+.cadre { max-width: 76rem; margin: 0 auto; padding: 0 clamp(1rem, 3vw, 2rem); }
+.section { padding: clamp(3.5rem, 8vw, 6rem) 0; }
+.titre-section { margin-bottom: 2.25rem; }
+.titre-section h2, .maj h2 { font-size: clamp(2rem, 4vw, 2.8rem); color: var(--titre); }
+.titre-section h2::after, .maj h2::after { content: ""; display: block; width: 4.5rem; height: 5px; margin-top: .8rem; border-radius: 3px;
+  background: repeating-linear-gradient(-45deg, var(--houx) 0 6px, var(--blanc) 6px 12px); }
+.titre-section p { margin: 1rem 0 0; max-width: 40rem; }
+
+/* IP */
+.ip-carte { position: relative; z-index: 3; margin-top: -3rem; }
+.ip-carte {
+  display: flex; align-items: center; justify-content: center; gap: 1rem 1.25rem; flex-wrap: wrap;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 1.35rem 1.5rem;
+  box-shadow: 0 24px 50px -24px #000c;
+}
+.ip-carte .label { color: var(--texte); }
+.ip-carte code {
+  font-family: ui-monospace, Consolas, monospace; font-size: 1.2rem; font-weight: 700; color: var(--or);
+  background: var(--nuit); border: 1px solid var(--bord); border-radius: 10px; padding: .55rem 1rem;
+}
+
+/* Dernière mise à jour */
+.maj { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; }
+.etiquette { color: var(--rose); font-weight: 700; margin: 0 0 .6rem; }
+main > .section:first-of-type { padding-top: clamp(3rem, 6vw, 4.5rem); }
+.maj .chapo { font-size: 1.15rem; color: #C9D1EA; margin: 1.1rem 0 1.5rem; }
+/* liste des dragons */
+.liste { margin: 0; padding-left: 1.2rem; display: grid; gap: .45rem; }
+.liste li::marker { color: var(--rose); }
+.liste strong { color: var(--blanc); }
+.maj code, .liste code { font-family: ui-monospace, Consolas, monospace; font-size: .9em; color: var(--lavande); background: var(--nuit); border: 1px solid var(--bord); border-radius: 6px; padding: .05rem .4rem; }
+.secondaire { margin: 1.4rem 0 0; color: #8C96B8; }
+.etapes { list-style: none; padding: 0; margin: 0; display: grid; gap: .75rem; counter-reset: e; }
+.etapes li { counter-increment: e; display: flex; gap: .9rem; align-items: baseline; }
+.etapes li::before {
+  content: counter(e); flex: none; width: 1.8rem; height: 1.8rem; border-radius: 50%; display: grid; place-items: center;
+  font-weight: 700; font-size: .95rem; color: #1E1533; background: var(--degrade); translate: 0 -.1rem;
+}
+.etapes p { margin: 0; }
+.etapes strong { color: var(--blanc); }
+kbd { font-family: ui-monospace, Consolas, monospace; font-size: .9em; color: var(--lavande); background: var(--nuit); border: 1px solid var(--bord); border-radius: 6px; padding: .05rem .4rem; }
+.maj .obtenir { margin-top: 1.5rem; }
+.maj .obtenir strong { color: var(--rose); font-weight: 700; }
+
+.visuel {
+  border-radius: 18px; border: 1px solid var(--bord); background: var(--carte);
+  box-shadow: 0 30px 60px -30px #000d;
+}
+.visuel img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 17px; }
+
+/* Ce qui t'attend */
+.cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 1.25rem; }
+a.carte { display: block; text-decoration: none; color: inherit; }
+.carte {
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 1.9rem 1.6rem 1.7rem;
+  transition: border-color .2s;
+}
+.carte:hover { border-color: #F5B3D366; }
+.carte h3 { font-size: 1.45rem; color: var(--sous-titre); }
+.carte p { margin: .6rem 0 0; }
+
+/* Voter + Discord */
+.section.duo { padding-top: 0; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 1.25rem; }
+.duo .carte { padding: 2.1rem 1.9rem; }
+.duo h3 { font-size: 1.6rem; color: var(--sous-titre); }
+.duo p { margin: .7rem 0 1.4rem; }
+
+/* Pied de page */
+footer { border-top: 1px solid var(--bord); background: #0F1428; padding: 1.75rem 1rem; margin-top: 2rem; text-align: center; }
+footer p { margin: 0; color: #C3CBE6; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 980px) {
+  .menu-btn { display: block; }
+  .nav-menu { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--nuit); border-bottom: 1px solid var(--bord); padding: .75rem 1rem 1rem; }
+  .nav-menu.ouvert { display: block; }
+  .nav-liens { flex-direction: column; align-items: stretch; }
+  .sous-menu { position: static; box-shadow: none; margin: .25rem 0 .25rem 1rem; }
+      .maj, .duo { grid-template-columns: 1fr; }
+  .maj .visuel { order: -1; }
+  .cartes { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (min-width: 981px) {
+  .nav-menu { display: flex; align-items: center; flex: 1; gap: 1rem; }
+}
+@media (max-width: 520px) {
+  .ip-carte { flex-direction: column; text-align: center; }
+  .hero-actions .btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .guirlande .ampoule { animation: none; }
+  .btn, .carte { transition: none; }
+}
+
+/* Images : gardent leurs proportions et ne débordent pas de la grille */
+.maj > * { min-width: 0; }
+.visuel img, .hero-logo, .marque img { height: auto; }
+
+/* Le menu déroulant "Le serveur" passe devant la guirlande */
+.nav-in { position: relative; z-index: 2; }
+.guirlande { z-index: 1; }
+.sous-menu { z-index: 3; }
+
+/* =========================================================
+   Ambiance de Noël renforcée
+   ========================================================= */
+
+/* Boutons sucre d'orge : rouge vers rose */
+.btn { background: linear-gradient(90deg, #F27A8E, var(--rose)); color: #2A0F1A; box-shadow: 0 6px 20px -6px #E2566F99; }
+.btn:hover { box-shadow: 0 10px 26px -6px #E2566Fcc; }
+
+/* Lueur chaude derrière le titre */
+.hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 45% 40% at 50% 45%, #FFD27A22, transparent 70%);
+}
+.hero h1 { text-shadow: 0 4px 30px #0009, 0 0 36px #FFD27A55; }
+.hero { padding-bottom: 9rem; }
+.sol-neige { height: 150px; }
+
+/* Logo de Noël */
+.hero-logo { width: clamp(7rem, 16vw, 11rem); filter: drop-shadow(0 10px 24px #0008) drop-shadow(0 0 30px #FFD27A44); }
+.marque img { width: 40px; height: 40px; }
+
+/* Boules suspendues dans les coins de l'accueil */
+.boules { position: absolute; top: 0; display: flex; gap: 1.6rem; z-index: 1; pointer-events: none; }
+.boules--gauche { left: clamp(1rem, 6vw, 6rem); }
+.boules--droite { right: clamp(1rem, 6vw, 6rem); }
+.boule { width: 2px; height: var(--l); background: #ffffff44; position: relative; transform-origin: top center; animation: balance 4s ease-in-out var(--d) infinite alternate; }
+.boule span {
+  position: absolute; left: 50%; top: 100%; width: 34px; height: 34px; translate: -50% 4px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffffcc 0 8%, var(--c) 30%, color-mix(in srgb, var(--c) 55%, #000) 100%);
+  box-shadow: 0 0 22px -2px var(--c);
+}
+.boule span::before { content: ""; position: absolute; left: 50%; top: -6px; width: 10px; height: 7px; translate: -50% 0; border-radius: 2px; background: #C9A24E; }
+@keyframes balance { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+
+/* Branche de houx sur les cadres */
+.enneige::after {
+  content: ""; position: absolute; z-index: 4; top: -16px; left: -10px; width: 46px; height: 38px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 38'%3E%3Cpath d='M4 20 C8 10 14 10 18 4 C19 10 24 12 22 18 C26 16 28 20 24 24 C18 26 10 26 4 20Z' fill='%234FB286'/%3E%3Cpath d='M42 22 C38 12 32 12 28 6 C27 12 22 14 24 20 C20 18 18 22 22 26 C28 28 36 28 42 22Z' fill='%233E9A70'/%3E%3Ccircle cx='21' cy='26' r='4.2' fill='%23E2566F'/%3E%3Ccircle cx='27' cy='28' r='4.2' fill='%23D93A4E'/%3E%3Ccircle cx='23' cy='32' r='4.2' fill='%23E2566F'/%3E%3C/svg%3E") center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #0006);
+}
+
+/* Cartes : liseré rouge et vert au survol */
+.carte:hover { border-color: #E2566F88; box-shadow: 0 0 0 1px #4FB28633, 0 20px 40px -24px #E2566F66; }
+
+/* Forêt de sapins au-dessus du pied de page */
+.foret { height: 70px; margin-top: 3rem; }
+.foret svg { width: 100%; height: 100%; display: block; }
+footer { margin-top: 0; border-top: 0; }
+
+@media (max-width: 700px) {
+  .boules { gap: 1rem; }
+  .boules .boule:nth-child(3) { display: none; }
+  .boule span { width: 26px; height: 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .boule { animation: none; } }
+footer { background: #0A0E1F; }
+
+/* Neige posée sur les boutons de la barre de navigation */
+.nav-liens > li > a, .nav-liens summary {
+  position: relative;
+  background: var(--carte); border: 1px solid var(--bord);
+}
+.nav-liens > li > a::before, .nav-liens summary::before {
+  content: ""; position: absolute; left: 3px; right: 3px; top: -6px; height: 11px; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 14' preserveAspectRatio='none'%3E%3Cpath fill='%23F4F8FF' d='M0 8 C6 3 14 2 24 4 C34 6 40 1 52 2 C64 3 70 6 80 4 C88 2 95 3 100 6 L100 9 C94 10 88 9 82 9 C80 14 76 14 75 9 C60 8 46 10 34 9 C32 13 29 13 28 9 C18 8 8 10 0 9 Z'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  filter: drop-shadow(0 1px 1px #0006);
+}
+.nav-liens { gap: .55rem; }
+@media (max-width: 980px) { .nav-liens { gap: .7rem; } .nav-liens > li { margin-top: .2rem; } }
+
+/* =========================================================
+   Animations de neige
+   ========================================================= */
+
+/* La neige se dépose sur les cadres et les boutons au chargement */
+.enneige::before, .nav-liens > li > a::before, .nav-liens summary::before { transform-origin: 50% 100%; }
+/* L'animation de dépôt ne joue qu'une fois, au chargement (classe retirée ensuite par le script) */
+.chargement .enneige::before, .chargement .nav-liens > li > a::before, .chargement .nav-liens summary::before {
+  animation: neige-pose .9s cubic-bezier(.3, 1.4, .5, 1) .25s both;
+}
+@keyframes neige-pose {
+  from { transform: scaleY(0) translateY(-6px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+/* Au survol, la neige tremble et s'affaisse un peu, comme secouée */
+.secoue::before { animation: neige-secoue .6s ease-out !important; }
+@keyframes neige-secoue {
+  0%   { transform: none; }
+  20%  { transform: translateX(-2px) scaleY(.82); }
+  45%  { transform: translateX(2px)  scaleY(.9); }
+  70%  { transform: translateX(-1px) scaleY(.96); }
+  100% { transform: none; }
+}
+
+/* Le sol enneigé de l'accueil scintille doucement */
+.sol-neige path[fill="#E6EEFC"] { animation: neige-scintille 5s ease-in-out infinite alternate; }
+@keyframes neige-scintille { from { fill: #E6EEFC; } to { fill: #F7FAFF; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .enneige::before, .nav-liens > li > a::before, .nav-liens summary::before,
+  .secoue::before, .sol-neige path { animation: none !important; }
+}
+
+/* =========================================================
+   Titre de l'accueil : "Bienvenue sur" discret, "Eléstya" en grand, givré
+   ========================================================= */
+.hero h1 { text-shadow: none; line-height: 1; }
+.h1-accueil {
+  display: block; font-size: clamp(1.35rem, 2.8vw, 2rem); letter-spacing: .06em;
+  color: #EEE6FF; text-shadow: 0 2px 12px #000a; margin-bottom: .15em;
+}
+.h1-nom {
+  position: relative; display: inline-block;
+  font-size: clamp(4rem, 11vw, 7.8rem); letter-spacing: .02em; padding: 0 .05em;
+  /* Givre : blanc neige en haut, lavande puis rose en bas */
+  background: linear-gradient(180deg, #FFFFFF 0%, #F4F8FF 30%, #DCCBFA 62%, #F5B3D3 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(0 4px 0 #2A2350) drop-shadow(0 10px 26px #000a) drop-shadow(0 0 30px #FFD27A40);
+}
+/* Reflet de lumière qui traverse le nom de temps en temps */
+.h1-nom::after {
+  content: attr(data-texte); position: absolute; inset: 0; padding: 0 .05em;
+  background: linear-gradient(110deg, transparent 40%, #ffffffcc 50%, transparent 60%) -120% 0 / 250% 100% no-repeat;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: reflet 7s ease-in-out 1.5s infinite;
+}
+@keyframes reflet {
+  0%, 70% { background-position: -120% 0; }
+  100%    { background-position: 220% 0; }
+}
+@media (prefers-reduced-motion: reduce) { .h1-nom::after { animation: none; display: none; } }
+
+/* =========================================================
+   Pages intérieures (Wiki)
+   ========================================================= */
+.nav-liens > li > a.actif { color: var(--blanc); border-color: #F5B3D366; }
+
+/* Bannière plus courte que sur l'accueil */
+.hero--page { min-height: 0; padding: 4.5rem 1.25rem 8rem; }
+.hero--page .h1-nom { font-size: clamp(3.4rem, 9vw, 6rem); }
+.hero--page .hero-pitch { margin-bottom: 0; }
+
+/* Mise en page : sommaire à gauche, article à droite */
+.wiki { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.5rem); align-items: start; margin-top: -2.5rem; position: relative; z-index: 3; }
+.sommaire {
+  position: sticky; top: 6.5rem;
+  background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: 1.4rem 1.1rem 1.1rem;
+}
+.sommaire-titre { font-family: var(--f-titre); font-size: 1.3rem; color: var(--titre); margin: 0 0 .6rem .4rem; }
+.sommaire ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.sommaire a { display: block; padding: .4rem .6rem; border-radius: 8px; text-decoration: none; font-size: .95rem; color: #C3CBE6; line-height: 1.35; }
+.sommaire a:hover { background: var(--nuit-2); color: var(--blanc); }
+.sommaire a.ici { color: var(--blanc); background: var(--nuit-2); box-shadow: inset 3px 0 0 var(--houx); }
+
+/* Article */
+.wiki-article { background: var(--carte); border: 1px solid var(--bord); border-radius: 18px; padding: clamp(1.5rem, 4vw, 3rem); min-width: 0; }
+.wiki-article .lead { font-size: 1.2rem; color: #DCE2F5; margin-top: 0; }
+.wiki-article hr { border: 0; height: 1px; background: var(--bord); margin: 3rem 0; }
+.wiki-article h2 { font-size: clamp(1.8rem, 3.5vw, 2.4rem); color: var(--titre); margin: 0 0 1.2rem; scroll-margin-top: 6.5rem; }
+.wiki-article h2::after { content: ""; display: block; width: 4.5rem; height: 5px; margin-top: .8rem; border-radius: 3px;
+  background: repeating-linear-gradient(-45deg, var(--houx) 0 6px, var(--blanc) 6px 12px); }
+.wiki-article h3 { font-size: 1.45rem; color: var(--sous-titre); margin: 2.2rem 0 .8rem; }
+.wiki-article h4 { font-family: var(--f-texte); font-weight: 700; font-size: 1.1rem; color: var(--rose); margin: 1.8rem 0 .6rem; }
+.wiki-article p, .wiki-article li { color: var(--texte); }
+.wiki-article strong { color: var(--blanc); }
+.wiki-article a { color: var(--rose); }
+.wiki-article ol, .wiki-article ul { padding-left: 1.3rem; display: grid; gap: .4rem; }
+.wiki-article li::marker { color: var(--rose); }
+.wiki-article code {
+  font-family: ui-monospace, Consolas, monospace; font-size: .88em; white-space: nowrap;
+  color: var(--or); background: var(--nuit); border: 1px solid var(--bord); border-radius: 6px; padding: .08rem .4rem;
+}
+.wiki-article .text-muted, .wiki-article .text-muted small { color: #8C96B8; }
+.wiki-article small { font-size: .92rem; }
+
+/* Tableaux */
+.tableau { overflow-x: auto; margin: 1rem 0 1.25rem; border: 1px solid var(--bord); border-radius: 14px; }
+.tableau table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+.tableau th { text-align: left; font-weight: 700; color: var(--blanc); background: var(--nuit-2); padding: .75rem 1rem; border-bottom: 1px solid var(--bord); }
+.tableau td { padding: .7rem 1rem; border-top: 1px solid #2E386288; vertical-align: top; color: var(--texte); }
+.tableau tbody tr:first-child td { border-top: 0; }
+.tableau tbody tr:nth-child(even) td { background: #ffffff05; }
+.tableau tbody tr:hover td { background: #F5B3D30d; }
+.tableau td:first-child { width: 34%; }
+
+/* Encadrés d'info */
+.alert {
+  position: relative; margin: 1.5rem 0; padding: 1.1rem 1.25rem 1.1rem 1.4rem; border-radius: 14px;
+  background: linear-gradient(100deg, #E2566F1f, #4FB28614), var(--nuit-2);
+  border: 1px solid #E2566F55; color: #DCE2F5;
+}
+.alert::before { content: ""; position: absolute; left: 0; top: 12px; bottom: 12px; width: 4px; border-radius: 0 4px 4px 0;
+  background: repeating-linear-gradient(180deg, var(--houx) 0 8px, var(--blanc) 8px 16px); }
+
+@media (max-width: 980px) {
+  .wiki { grid-template-columns: 1fr; }
+  .sommaire { position: static; }
+  .sommaire ul { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 520px) {
+  .sommaire ul { grid-template-columns: 1fr; }
+  .tableau td:first-child { width: auto; }
+  .wiki-article code { white-space: normal; }
+}
+
+/* Page simple (Bedrock) : une seule colonne, sans sommaire */
+.page-simple { max-width: 54rem; margin-top: -2.5rem; position: relative; z-index: 3; }
+.wiki-article h2:first-of-type { margin-top: 2.5rem; }
+.page-simple .wiki-article h2 { margin-top: 2.75rem; }
+.tableau tbody th { text-align: left; font-weight: 700; color: var(--blanc); background: var(--nuit-2); width: 34%; border-top: 1px solid #2E386288; border-bottom: 0; }
+.tableau tbody tr:first-child th { border-top: 0; }
+.alert-attention { background: linear-gradient(100deg, #FFD27A1f, #E2566F14), var(--nuit-2); border-color: #FFD27A66; }
+.alert-attention::before { background: repeating-linear-gradient(180deg, var(--or) 0 8px, var(--blanc) 8px 16px); }
+
+/* Page Voter : trois cartes de vote */
+.page-votes { max-width: 64rem; }
+.votes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem 1.1rem; margin: 2.75rem 0 2rem; }
+.vote-carte { display: flex; flex-direction: column; padding: 1.7rem 1.4rem 1.4rem; background: var(--nuit-2); }
+.vote-carte h3 { margin: 0 0 .35rem !important; font-size: 1.4rem; }
+.vote-carte p { margin: 0; }
+.vote-carte .vote-rythme { font-size: .92rem; color: #8C96B8; margin: .35rem 0 1.3rem; }
+.vote-carte .btn { margin-top: auto; align-self: flex-start; }
+.vote-carte.en-attente .btn { background: var(--carte); color: #8C96B8; border: 1px solid var(--bord); box-shadow: none; }
+.vote-carte.en-attente .vote-rythme { color: var(--or); }
+@media (max-width: 760px) { .votes { grid-template-columns: 1fr; } }
+.wiki-article a.btn { color: #2A0F1A; text-decoration: none; }
+.wiki-article .vote-carte.en-attente a.btn { color: #8C96B8; }
+
+/* Page Soutenir */
+.page-soutenir { grid-template-columns: 15rem minmax(0, 1fr); max-width: 64rem; }
+.page-soutenir .sommaire ul { grid-template-columns: 1fr; }
+.panier { width: 100%; justify-content: center; margin-top: 1rem; }
+.page-soutenir .alert p { margin: 0; color: #DCE2F5; }
+.page-soutenir .wiki-article .lead { margin-top: 1.75rem; }
+.sommaire a.btn { display: flex; color: #2A0F1A; padding: .7rem 1rem; font-size: 1rem; }
+.sommaire a.btn:hover { background: linear-gradient(90deg, #F27A8E, var(--rose)); color: #2A0F1A; }
+
+/* Le pied de page reste en bas, même sur les pages courtes */
+body { min-height: 100vh; display: flex; flex-direction: column; }
+body > main { flex: 1 0 auto; width: 100%; }
+
+/* Page Soutenir le serveur : les packs */
+.h1-nom--long { font-size: clamp(2.6rem, 7vw, 5rem) !important; }
+.packs-zone { min-width: 0; }
+.packs-merci { margin: 0 0 2rem; color: #DCE2F5; font-size: 1.1rem; padding: 1.5rem 1.6rem; }
+.packs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.1rem; }
+.pack { display: flex; flex-direction: column; padding: 0 0 1.4rem; overflow: visible; }
+.pack img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 17px 17px 0 0; background: var(--nuit-2); }
+.pack h3 { font-size: 1.45rem; color: var(--sous-titre); margin: 1.1rem 1.3rem 0; }
+.pack .pack-prix { margin: .2rem 1.3rem 0; font-family: var(--f-titre); font-size: 1.6rem; color: var(--or); }
+.pack p { margin: .4rem 1.3rem 1.2rem; }
+.pack .btn { margin: auto 1.3rem 0; align-self: flex-start; }
+@media (max-width: 1100px) { .packs { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .packs { grid-template-columns: 1fr; } }
+
+/* =========================================================
+   Comptes (PHP) : menu du compte, formulaires, messages
+   ========================================================= */
+.nav-compte { margin-left: auto; }
+.nav-compte .cloche { position: relative; display: flex; align-items: center; height: 100%; }
+.nav-compte .cloche svg { width: 1.15rem; height: 1.15rem; }
+.pastille-notif {
+  position: absolute; top: -.45rem; right: -.45rem; min-width: 1.2rem; height: 1.2rem; padding: 0 .3rem;
+  border-radius: 999px; background: var(--houx); color: #fff; font-size: .72rem; font-weight: 700;
+  display: grid; place-items: center; box-shadow: 0 0 0 2px var(--nuit);
+}
+.menu-compte summary { display: flex; align-items: center; gap: .5rem; }
+.avatar-mini { display: inline-block; width: 22px; height: 22px; border-radius: 4px; vertical-align: middle; image-rendering: pixelated; }
+.sous-menu--droite { left: auto; right: 0; }
+.sous-menu form { margin: 0; }
+.lien-bouton {
+  font: inherit; background: none; border: 0; padding: 0; cursor: pointer; color: var(--rose); text-decoration: underline; text-underline-offset: .2em;
+}
+.sous-menu .lien-bouton { display: block; width: 100%; text-align: left; padding: .55rem .8rem; border-radius: 8px; text-decoration: none; color: #C3CBE6; }
+.sous-menu .lien-bouton:hover { background: var(--nuit-2); color: var(--blanc); }
+
+/* Messages temporaires (après une action) */
+.toasts { position: fixed; z-index: 60; right: 1rem; bottom: 1rem; display: grid; gap: .6rem; max-width: min(26rem, calc(100vw - 2rem)); animation: toast-sort 6s ease forwards; }
+.toasts .alert { margin: 0; box-shadow: 0 16px 40px -12px #000c; }
+@keyframes toast-sort { 0% { opacity: 0; transform: translateY(10px); } 6%, 85% { opacity: 1; transform: none; } 100% { opacity: 0; visibility: hidden; } }
+.alert-ok { background: linear-gradient(100deg, #4FB28626, #4FB2860d), var(--nuit-2); border-color: #4FB28677; }
+.alert-ok::before { background: repeating-linear-gradient(180deg, var(--sapin) 0 8px, var(--blanc) 8px 16px); }
+.alert-erreur { background: linear-gradient(100deg, #E2566F2e, #E2566F0d), var(--nuit-2); border-color: #E2566F88; }
+.alert ul { margin: 0; padding-left: 1.1rem; }
+
+/* Formulaires */
+.page-formulaire { max-width: 34rem; }
+.formulaire { display: grid; gap: 1.1rem; align-content: start; }
+.formulaire h3 { margin: 0 !important; }
+.champ { display: grid; gap: .4rem; }
+.champ > span { font-weight: 700; color: var(--blanc); font-size: .95rem; }
+.champ small { color: #8C96B8; font-size: .85rem; }
+.champ input, .champ select, .champ textarea, .recherche input {
+  font: inherit; color: var(--blanc); background: var(--nuit); border: 1px solid var(--bord); border-radius: 10px;
+  padding: .7rem .9rem; width: 100%; transition: border-color .15s, box-shadow .15s;
+}
+.champ textarea { resize: vertical; }
+.champ input:focus, .champ select:focus, .champ textarea:focus, .recherche input:focus { outline: none; border-color: var(--rose); box-shadow: 0 0 0 3px #F5B3D333; }
+.formulaire .btn { justify-self: start; }
+.formulaire-bas { margin: 0; text-align: center; }
+.formulaire .btn-grand { justify-self: stretch; justify-content: center; }
+.formulaire-ligne { grid-template-columns: 1fr 1fr 1fr auto; align-items: end; }
+.btn-discret { background: var(--nuit-2); color: var(--blanc); border: 1px solid var(--bord); box-shadow: none; }
+.btn-discret:hover { background: var(--carte); box-shadow: none; }
+.wiki-article a.btn.btn-discret, .wiki-article .btn-discret { color: var(--blanc); }
+.btn-petit { padding: .45rem .8rem; font-size: .88rem; border-radius: 9px; }
+.barre-actions { display: flex; gap: .8rem; justify-content: flex-end; flex-wrap: wrap; margin: 1rem 0; }
+.vide { text-align: center; padding: 2rem 0; color: #8C96B8; }
+
+/* Profil */
+.profil-tete { display: flex; align-items: center; gap: 1.4rem; margin-bottom: 1.5rem; }
+.profil-tete img { image-rendering: pixelated; filter: drop-shadow(0 10px 18px #0009); }
+.profil-tete h2 { margin: 0 !important; }
+.profil-tete p { margin: .2rem 0 0; }
+.sans-trait::after { display: none !important; }
+.profil-formulaires { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2.5rem; }
+.page-profil { max-width: 60rem; }
+
+/* Notifications */
+.liste-notifs { list-style: none; padding: 0 !important; margin: 0; display: grid !important; gap: .5rem !important; }
+.liste-notifs form { margin: 0; }
+.liste-notifs button {
+  width: 100%; text-align: left; font: inherit; cursor: pointer; display: grid; gap: .2rem;
+  background: var(--nuit-2); border: 1px solid var(--bord); border-radius: 12px; padding: .9rem 1.1rem; color: var(--texte);
+}
+.liste-notifs button:hover { border-color: #F5B3D366; }
+.liste-notifs .non-lue button { color: var(--blanc); border-color: #E2566F66; box-shadow: inset 3px 0 0 var(--houx); }
+.notif-date { font-size: .85rem; color: #8C96B8; }
+
+/* Statuts des soutiens */
+.statut { display: inline-block; font-size: .85rem; font-weight: 700; padding: .15rem .6rem; border-radius: 999px; background: var(--nuit); border: 1px solid var(--bord); white-space: nowrap; }
+.statut--en_attente { color: var(--or); border-color: #FFD27A55; }
+.statut--paye { color: #9EC8FF; border-color: #9EC8FF55; }
+.statut--gems_donnees { color: #9BE3B8; border-color: #4FB28666; }
+.statut--annule { color: #E88A9A; border-color: #E2566F55; }
+.tableau tfoot th, .tableau tfoot td { border-top: 1px solid var(--bord); background: var(--nuit-2); padding: .75rem 1rem; }
+
+/* Panel admin */
+.page-admin { max-width: 82rem; }
+.chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: .8rem; margin-bottom: 2.5rem; }
+.chiffres > div { background: var(--nuit-2); border: 1px solid var(--bord); border-radius: 14px; }
+.chiffres > div > *, .chiffres a { display: grid; gap: .2rem; padding: 1rem 1.1rem; text-decoration: none; color: inherit; }
+.chiffres > div > strong, .chiffres > div > span { padding: 0; }
+.chiffres > div:not(:has(a)) { padding: 1rem 1.1rem; display: grid; gap: .2rem; }
+.chiffres strong { font-family: var(--f-titre); font-weight: 400; font-size: 2rem; color: var(--titre); }
+.chiffres span { font-size: .9rem; color: #8C96B8; }
+.chiffres a:hover strong { color: var(--rose); }
+.recherche { display: flex; gap: .6rem; margin-bottom: 1.2rem; }
+.filtres { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: 1.2rem; }
+.filtres a { text-decoration: none; padding: .4rem .85rem; border-radius: 999px; border: 1px solid var(--bord); color: #C3CBE6 !important; font-size: .92rem; }
+.filtres a.ici, .filtres a:hover { border-color: var(--rose); color: var(--blanc) !important; background: var(--nuit-2); }
+.tableau td.actions { width: auto; }
+td.actions form { display: inline-block; margin: 0 .9rem .3rem 0; }
+.ligne-bannie td { opacity: .6; }
+.page-admin .tableau td:first-child { width: auto; }
+.pack form { margin: auto 1.3rem 0; }
+.pack form .btn { margin: 0; }
+
+@media (max-width: 980px) {
+  .nav-compte { margin: .6rem 0 0; }
+  .sous-menu--droite { right: auto; }
+  .profil-formulaires, .formulaire-ligne { grid-template-columns: 1fr; }
+}
